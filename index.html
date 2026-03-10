@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Burger | Hamburgueria Artesanal</title>
+  <meta name="description" content="Landing page demonstrativa para hamburgueria artesanal com foco em conversão e pedidos no WhatsApp.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0e0b09;
+      --bg-2:#17120f;
+      --card:#1f1814;
+      --card-2:#281f19;
+      --text:#fff8f0;
+      --muted:#d5c4b8;
+      --line:rgba(255,255,255,0.08);
+      --primary:#ff8c42;
+      --primary-2:#ffb347;
+      --accent:#ffd166;
+      --green:#25d366;
+      --max:1180px;
+      --radius:22px;
+      --shadow:0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,140,66,0.18), transparent 26%),
+        radial-gradient(circle at top right, rgba(255,209,102,0.10), transparent 22%),
+        linear-gradient(180deg, #0d0907 0%, #120d0a 100%);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    .container{
+      width:90%;
+      max-width:var(--max);
+      margin:0 auto;
+    }
+
+    .section{
+      padding:90px 0;
+    }
+
+    .section-header{
+      text-align:center;
+      margin-bottom:42px;
+    }
+
+    .section-header h2{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(2.2rem, 5vw, 4rem);
+      letter-spacing:1px;
+      margin-bottom:10px;
+    }
+
+    .section-header p{
+      color:var(--muted);
+      max-width:720px;
+      margin:0 auto;
+      font-size:1.02rem;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:15px 26px;
+      border-radius:999px;
+      font-weight:700;
+      transition:0.25s ease;
+      cursor:pointer;
+      border:none;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      color:#20120a;
+      box-shadow:0 12px 30px rgba(255,140,66,0.28);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+      box-shadow:0 18px 38px rgba(255,140,66,0.35);
+    }
+
+    .btn-whatsapp{
+      background:var(--green);
+      color:white;
+      box-shadow:0 10px 28px rgba(37,211,102,0.25);
+    }
+
+    .btn-whatsapp:hover{
+      transform:translateY(-3px);
+      box-shadow:0 16px 34px rgba(37,211,102,0.33);
+    }
+
+    .btn-outline{
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.03);
+      color:white;
+    }
+
+    .btn-outline:hover{
+      background:rgba(255,255,255,0.08);
+      transform:translateY(-3px);
+    }
+
+    /* HEADER */
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(14px);
+      background:rgba(13,9,7,0.76);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav{
+      min-height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .logo{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:2rem;
+      letter-spacing:1px;
+      color:white;
+    }
+
+    .logo span{
+      color:var(--primary);
+    }
+
+    .menu{
+      list-style:none;
+      display:flex;
+      gap:28px;
+      align-items:center;
+    }
+
+    .menu a{
+      color:#f8ece1;
+      transition:0.25s;
+      font-size:0.96rem;
+    }
+
+    .menu a:hover{
+      color:var(--primary-2);
+    }
+
+    .menu-toggle{
+      display:none;
+      font-size:1.9rem;
+      cursor:pointer;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:92vh;
+      display:flex;
+      align-items:center;
+      padding:70px 0 50px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.05fr 0.95fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .hero-text .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 15px;
+      border-radius:999px;
+      border:1px solid rgba(255,177,71,0.24);
+      background:rgba(255,140,66,0.08);
+      color:#ffe1c3;
+      margin-bottom:18px;
+      font-size:0.92rem;
+    }
+
+    .hero-text h1{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(3.2rem, 8vw, 7rem);
+      line-height:0.95;
+      letter-spacing:1px;
+      margin-bottom:16px;
+    }
+
+    .hero-text h1 span{
+      color:var(--primary);
+    }
+
+    .hero-text p{
+      color:var(--muted);
+      font-size:1.08rem;
+      max-width:620px;
+      margin-bottom:28px;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-bottom:24px;
+    }
+
+    .hero-info{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .info-pill{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      color:#f6e7dc;
+      font-size:0.93rem;
+    }
+
+    .hero-image{
+      position:relative;
+    }
+
+    .burger-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:32px;
+      padding:24px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .burger-card::before{
+      content:"";
+      position:absolute;
+      width:240px;
+      height:240px;
+      right:-60px;
+      top:-60px;
+      background:radial-gradient(circle, rgba(255,177,71,0.18), transparent 70%);
+      pointer-events:none;
+    }
+
+    .main-burger{
+      height:520px;
+      border-radius:24px;
+      background:
+        linear-gradient(rgba(10,10,10,0.14), rgba(10,10,10,0.14)),
+        url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80') center/cover;
+      border:1px solid rgba(255,255,255,0.06);
+      position:relative;
+    }
+
+    .floating-price{
+      position:absolute;
+      right:18px;
+      bottom:18px;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      color:#27170c;
+      font-weight:800;
+      padding:14px 18px;
+      border-radius:18px;
+      font-size:1.1rem;
+      box-shadow:0 12px 28px rgba(255,140,66,0.30);
+    }
+
+    /* FEATURES */
+    .features-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:22px;
+    }
+
+    .feature-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:24px;
+      padding:28px;
+      text-align:center;
+      transition:0.25s;
+    }
+
+    .feature-card:hover{
+      transform:translateY(-5px);
+      border-color:rgba(255,177,71,0.22);
+    }
+
+    .feature-icon{
+      font-size:2rem;
+      margin-bottom:12px;
+    }
+
+    .feature-card h3{
+      margin-bottom:10px;
+      font-size:1.12rem;
+    }
+
+    .feature-card p{
+      color:var(--muted);
+      font-size:0.97rem;
+    }
+
+    /* MENU CARDS */
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:22px;
+    }
+
+    .menu-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:24px;
+      overflow:hidden;
+      transition:0.25s;
+    }
+
+    .menu-card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(255,177,71,0.25);
+    }
+
+    .menu-image{
+      height:230px;
+      background-size:cover;
+      background-position:center;
+    }
+
+    .img-1{
+      background-image:url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80');
+    }
+
+    .img-2{
+      background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80');
+    }
+
+    .img-3{
+      background-image:url('https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=1200&q=80');
+    }
+
+    .menu-content{
+      padding:22px;
+    }
+
+    .menu-top{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:flex-start;
+      margin-bottom:10px;
+    }
+
+    .menu-top h3{
+      font-size:1.18rem;
+    }
+
+    .price{
+      color:var(--accent);
+      font-weight:800;
+      white-space:nowrap;
+    }
+
+    .menu-content p{
+      color:var(--muted);
+      font-size:0.96rem;
+      margin-bottom:18px;
+    }
+
+    /* BANNER */
+    .promo{
+      padding:0 0 90px;
+    }
+
+    .promo-box{
+      background:
+        linear-gradient(rgba(15,10,8,0.40), rgba(15,10,8,0.55)),
+        url('https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=1400&q=80') center/cover;
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:30px;
+      padding:55px 40px;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+
+    .promo-box h2{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(2.5rem, 6vw, 5rem);
+      line-height:1;
+      margin-bottom:14px;
+    }
+
+    .promo-box p{
+      color:#f7e4d4;
+      max-width:700px;
+      margin:0 auto 26px;
+      font-size:1.04rem;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:22px;
+    }
+
+    .testimonial{
+      background:linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:24px;
+      padding:26px;
+    }
+
+    .stars{
+      color:var(--accent);
+      margin-bottom:14px;
+      font-size:1rem;
+    }
+
+    .testimonial p{
+      color:#f3e8df;
+      margin-bottom:18px;
+      font-size:0.98rem;
+    }
+
+    .testimonial h4{
+      font-size:1rem;
+      margin-bottom:4px;
+    }
+
+    .testimonial span{
+      color:var(--muted);
+      font-size:0.92rem;
+    }
+
+    /* CONTACT */
+    .contact{
+      padding-top:10px;
+    }
+
+    .contact-box{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:30px;
+      padding:32px;
+      box-shadow:var(--shadow);
+    }
+
+    .contact-info h3{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:2.6rem;
+      letter-spacing:1px;
+      margin-bottom:12px;
+    }
+
+    .contact-info p{
+      color:var(--muted);
+      margin-bottom:22px;
+    }
+
+    .contact-list{
+      display:grid;
+      gap:14px;
+    }
+
+    .contact-item{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      padding:14px 16px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .contact-item strong{
+      display:block;
+      margin-bottom:3px;
+    }
+
+    .contact-item span{
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .hours-box{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:24px;
+      padding:26px;
+    }
+
+    .hours-box h4{
+      font-size:1.25rem;
+      margin-bottom:14px;
+    }
+
+    .hours-list{
+      display:grid;
+      gap:12px;
+      margin-bottom:24px;
+    }
+
+    .hours-list div{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding-bottom:10px;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      color:#f7ebe1;
+    }
+
+    /* FOOTER */
+    footer{
+      padding:30px 0;
+      border-top:1px solid rgba(255,255,255,0.08);
+      color:var(--muted);
+      text-align:center;
+      margin-top:80px;
+    }
+
+    /* REVEAL */
+    .reveal{
+      opacity:0;
+      transform:translateY(25px);
+      transition:0.7s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* MOBILE */
+    @media (max-width: 1024px){
+      .hero-grid,
+      .contact-box{
+        grid-template-columns:1fr;
+      }
+
+      .features-grid,
+      .menu-grid,
+      .testimonials-grid{
+        grid-template-columns:repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px){
+      .menu{
+        position:absolute;
+        top:78px;
+        right:5%;
+        width:90%;
+        background:rgba(18,13,10,0.98);
+        border:1px solid rgba(255,255,255,0.08);
+        border-radius:20px;
+        flex-direction:column;
+        padding:20px;
+        display:none;
+      }
+
+      .menu.active{
+        display:flex;
+      }
+
+      .menu-toggle{
+        display:block;
+      }
+
+      .btn-nav{
+        display:none;
+      }
+
+      .hero{
+        min-height:auto;
+        padding-top:60px;
+      }
+
+      .hero-text h1{
+        font-size:4rem;
+      }
+
+      .main-burger{
+        height:360px;
+      }
+
+      .features-grid,
+      .menu-grid,
+      .testimonials-grid{
+        grid-template-columns:1fr;
+      }
+
+      .section{
+        padding:72px 0;
+      }
+
+      .hero-actions{
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .promo-box{
+        padding:38px 22px;
+      }
+
+      .contact-box{
+        padding:24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="logo">Urban <span>Burger</span></a>
+
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+
+      <ul class="menu" id="menu">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+      <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20fazer%20um%20pedido." class="btn btn-whatsapp btn-nav" target="_blank">
+        Pedir no WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <div class="tag">🍔 Hamburgueria artesanal em destaque</div>
+
+          <h1>O BURGER MAIS <span>SABOROSO</span> DA SUA CIDADE</h1>
+
+          <p>
+            Pães selados na manteiga, carnes artesanais, ingredientes premium e aquele sabor que faz o cliente voltar. Uma experiência completa para quem leva hambúrguer a sério.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#cardapio" class="btn btn-primary">Ver cardápio</a>
+            <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20fazer%20um%20pedido." class="btn btn-whatsapp" target="_blank">Pedir agora</a>
+          </div>
+
+          <div class="hero-info">
+            <div class="info-pill">🔥 Carne artesanal</div>
+            <div class="info-pill">🛵 Delivery rápido</div>
+            <div class="info-pill">⭐ 4.9 de avaliação</div>
+          </div>
+        </div>
+
+        <div class="hero-image reveal">
+          <div class="burger-card">
+            <div class="main-burger">
+              <div class="floating-price">A partir de R$ 24,90</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diferenciais">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>POR QUE ESCOLHER A URBAN BURGER</h2>
+          <p>
+            Aqui cada detalhe importa. Do pão ao molho, tudo é pensado para entregar uma explosão de sabor e uma experiência memorável.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feature-icon">🥩</div>
+            <h3>Carne 100% artesanal</h3>
+            <p>Blend selecionado, grelhado no ponto certo e com sabor marcante em cada mordida.</p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon">🔥</div>
+            <h3>Ingredientes premium</h3>
+            <p>Queijo de verdade, bacon crocante, molhos exclusivos e combinações que chamam atenção.</p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon">⚡</div>
+            <h3>Pedido rápido no WhatsApp</h3>
+            <p>O cliente escolhe, chama e fecha o pedido sem complicação, direto pelo celular.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cardapio">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>DESTAQUES DO CARDÁPIO</h2>
+          <p>
+            Os queridinhos da casa para quem procura hambúrguer artesanal de verdade.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card reveal">
+            <div class="menu-image img-1"></div>
+            <div class="menu-content">
+              <div class="menu-top">
+                <h3>Classic Urban</h3>
+                <span class="price">R$ 24,90</span>
+              </div>
+              <p>
+                Pão brioche, hambúrguer artesanal, cheddar cremoso, alface, tomate e molho especial da casa.
+              </p>
+              <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20pedir%20o%20Classic%20Urban." class="btn btn-outline" target="_blank">Pedir esse</a>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="menu-image img-2"></div>
+            <div class="menu-content">
+              <div class="menu-top">
+                <h3>Smash Bacon</h3>
+                <span class="price">R$ 29,90</span>
+              </div>
+              <p>
+                Dois smash burgers, cheddar duplo, bacon crocante e cebola caramelizada no brioche tostado.
+              </p>
+              <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20pedir%20o%20Smash%20Bacon." class="btn btn-outline" target="_blank">Pedir esse</a>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="menu-image img-3"></div>
+            <div class="menu-content">
+              <div class="menu-top">
+                <h3>Monster Burger</h3>
+                <span class="price">R$ 36,90</span>
+              </div>
+              <p>
+                Hambúrguer duplo, queijo empanado, bacon, onion rings, molho barbecue e maionese defumada.
+              </p>
+              <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20pedir%20o%20Monster%20Burger." class="btn btn-outline" target="_blank">Pedir esse</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo">
+      <div class="container">
+        <div class="promo-box reveal">
+          <h2>PEÇA HOJE E SINTA O PESO DO SABOR</h2>
+          <p>
+            Uma página feita para chamar atenção, valorizar o produto e levar o cliente direto para a ação. Exatamente o tipo de estrutura que converte mais.
+          </p>
+          <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20fazer%20um%20pedido." class="btn btn-whatsapp" target="_blank">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="avaliacoes">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>O QUE ESTÃO FALANDO</h2>
+          <p>
+            Prova social forte para aumentar a confiança e incentivar novos pedidos.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              “Sabor absurdo. O pão veio perfeito, a carne no ponto e o atendimento foi muito rápido.”
+            </p>
+            <h4>Lucas Martins</h4>
+            <span>Cliente frequente</span>
+          </div>
+
+          <div class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              “Achei pelo Instagram, pedi no WhatsApp e chegou muito rápido. Um dos melhores burgers que já comi.”
+            </p>
+            <h4>Fernanda Alves</h4>
+            <span>Primeiro pedido</span>
+          </div>
+
+          <div class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              “Visual da marca impecável e hambúrguer realmente premium. Dá vontade de pedir de novo só de olhar.”
+            </p>
+            <h4>Rafael Costa</h4>
+            <span>Cliente delivery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contato">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="contact-info">
+            <h3>PEÇA AGORA</h3>
+            <p>
+              Finalize seu pedido de forma simples e rápida. Essa seção foi pensada para facilitar o contato direto e aumentar conversão.
+            </p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div>📍</div>
+                <div>
+                  <strong>Endereço</strong>
+                  <span>Rua Exemplo, 123 - Centro</span>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div>📱</div>
+                <div>
+                  <strong>WhatsApp</strong>
+                  <span>(00) 00000-0000</span>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div>📸</div>
+                <div>
+                  <strong>Instagram</strong>
+                  <span>@urbanburger</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hours-box">
+            <h4>Horário de funcionamento</h4>
+
+            <div class="hours-list">
+              <div><span>Segunda a Quinta</span><span>18h às 23h</span></div>
+              <div><span>Sexta</span><span>18h à 00h</span></div>
+              <div><span>Sábado</span><span>18h à 00h</span></div>
+              <div><span>Domingo</span><span>18h às 23h</span></div>
+            </div>
+
+            <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20fazer%20um%20pedido." class="btn btn-whatsapp" target="_blank">
+              Fazer pedido no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Urban Burger — Projeto demonstrativo para portfólio.
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('menu');
+
+    menuToggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('active');
+      });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+
+    function revealOnScroll(){
+      const windowHeight = window.innerHeight;
+
+      reveals.forEach(item => {
+        const top = item.getBoundingClientRect().top;
+        if(top < windowHeight - 90){
+          item.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+  </script>
+
+</body>
+</html>
